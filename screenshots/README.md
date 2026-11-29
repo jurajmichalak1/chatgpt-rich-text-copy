@@ -2,6 +2,8 @@
 
 Use genuine screenshots of the same ChatGPT response pasted into Google Docs. Keep the browser zoom, document font, page margins, and selected content identical in both tests. Crop to the document content; exclude account details, tabs and private material. PNG is recommended.
 
+The included `before.png` and `after.png` are illustrative reconstructions, not genuine Google Docs captures. Replace them with actual screenshots using the steps below before presenting them as verified results.
+
 ## `before.png`
 
 Disable the userscript in Tampermonkey and reload ChatGPT. Select a response containing colored insertions/deletions, bold, italic, underlining, highlighting and a small table. Copy with Ctrl+C and paste into an empty Google document with Ctrl+V. Capture the result. Do not artificially remove formatting: show the actual result without the script.
@@ -18,10 +20,10 @@ Suggested English sample: “Users must may enter their name.” (mark “must�
 
 ## README embedding
 
-Add these links once the corresponding files exist:
+The following links work with the included illustrative images. Label them as illustrations until replaced with genuine screenshots:
 
 ```markdown
-### Before and after
+### Before and after (illustrative)
 
 | Without the userscript | With the userscript |
 | --- | --- |
@@ -32,4 +34,4 @@ Add these links once the corresponding files exist:
 ![Red strikethrough deletions and green underlined additions in Google Docs](screenshots/rich-text-diff.png)
 ```
 
-Do not publish broken links to the two screenshots before capturing them.
+Replace the illustrative files with actual screenshots when available.
