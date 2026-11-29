@@ -1,86 +1,79 @@
 # ChatGPT Rich Text Copy
 
-**Copy ChatGPT responses with formatting preserved into Google Docs, LibreOffice Writer and other rich text editors.**
+Copy ChatGPT responses with formatting preserved into Google Docs, LibreOffice Writer and other rich text editors.
 
-A lightweight Tampermonkey userscript that fixes ChatGPT clipboard formatting and generates clean, portable HTML when copying selected text.
+A lightweight Tampermonkey userscript that reconstructs clean HTML when copying selected text. No intermediate files or external dependencies are required.
+
+## Before and after
+
+| Without the userscript | With the userscript |
+| --- | --- |
+| ![Illustration of ChatGPT copy and paste with formatting lost](screenshots/before.png) | ![Illustration of ChatGPT copy and paste with rich text formatting preserved](screenshots/after.png) |
+
+*Illustrative comparisons, not actual Google Docs screenshots. Results depend on the source content and destination editor.*
+
+### Rich text diff
+
+Red strikethrough marks removed text; green underlining marks additions.
+
+![Illustrative rich text diff with red deletions and green additions](screenshots/rich-text-diff.png)
 
 ## The problem
 
-When copying formatted text from ChatGPT, some formatting may be lost when pasting into Google Docs or other rich text editors.
-
-This can affect text colors, background highlighting, strikethrough, underlining, table formatting, font sizes and paragraph spacing.
-
-This userscript addresses these issues without requiring manual HTML exports or intermediate files.
+Copying formatted ChatGPT responses into Google Docs can lose text colors, background highlighting and other formatting. Tables may also import with unsuitable widths, borders or spacing. This script addresses these problems using the normal Ctrl+C and Ctrl+V workflow.
 
 ## Features
 
-- Preserve bold and italic text
-- Preserve strikethrough and underlining
-- Preserve text colors
-- Preserve background highlighting
-- Preserve relative font sizes
-- Preserve headings and nested lists
-- Preserve hyperlinks
-- Preserve tables, borders and cell alignment
-- Configurable table width
+- Bold, italic, strikethrough and underlined text
+- Text colors and background highlighting
+- Relative font sizes, headings, nested lists and hyperlinks
+- Configurable table width, borders, cell alignment and padding
 - Configurable paragraph spacing
-- Generate clean HTML without ChatGPT-specific CSS classes
-- Support rich text diffs and redline markup
-- Standard Ctrl+C and Ctrl+V workflow
-- No external dependencies
+- Clean HTML without ChatGPT-specific CSS classes
+- Plain-text and HTML clipboard representations
+- Local processing without external dependencies
 
 ## Installation
 
-1. Install the Tampermonkey browser extension.
-2. Open the `chatgpt-rich-text-copy.user.js` file.
-3. Install the userscript using Tampermonkey.
+1. Install [Tampermonkey](https://www.tampermonkey.net/).
+2. Open [chatgpt-rich-text-copy.user.js](chatgpt-rich-text-copy.user.js) in this repository and click **Raw**.
+3. Install the script in Tampermonkey. If the installation prompt does not appear, create a new userscript and paste the source code into the editor.
 4. Reload ChatGPT.
 
 ## Usage
 
-Select any formatted response in ChatGPT, press Ctrl+C and paste it into Google Docs using Ctrl+V.
+Select the formatted response in ChatGPT, press Ctrl+C, and paste into Google Docs with Ctrl+V. Do not use Ctrl+Shift+V, which pastes plain text.
 
 ## Compatibility
 
 | Application | Status |
-|---|---|
-| Google Chrome / Chromium | Tested |
+| --- | --- |
+| Chrome / Chromium | Tested |
 | Google Docs | Primary target, tested |
-| LibreOffice Writer | Tested with earlier versions |
+| LibreOffice Writer | Tested with earlier versions; relative font sizes may be ignored |
 | Microsoft Word | Not yet tested |
 | Firefox | Not yet tested |
 
 ## Configuration
 
-The configuration section at the beginning of the userscript allows customization of:
-
-- Table width
-- Table border color
-- Cell padding
-- Paragraph spacing
-- Relative font sizes
-- Highlight colors
-
-## Screenshots
-
-Before and after comparison of copying formatted ChatGPT responses into Google Docs.
+Edit the `CONFIG` section at the beginning of the userscript. Table width defaults to 612 pt for US Letter documents without margins in the tested v1.6 script; adjust it for your document layout or use `100%` for portable mode. Paragraph spacing, border color, cell padding and relative font sizes are also configurable.
 
 ## How it works
 
-The script intercepts the browser's copy event, analyzes the selected content and reconstructs clean HTML while preserving relevant formatting.
-
-It writes both plain text and HTML representations to the clipboard.
-
-## Privacy
-
-The script processes selected content locally in the browser.
+The userscript intercepts the copy event, analyzes the selected DOM content and reconstructs portable HTML while preserving relevant formatting. It writes HTML and plain text to the clipboard. Processing takes place locally in the browser.
 
 ## Known limitations
 
-- Table width may need to be adjusted for different document layouts.
-- Some relative font sizes may not be distinguishable in the source content.
-- Compatibility with other browsers and editors may vary.
+- Fixed table widths may require adjustment for different page layouts.
+- Some source font sizes may be indistinguishable.
+- Compatibility with other editors and browsers may vary.
+
+## Development and testing
+
+- [Changelog](CHANGELOG.md)
+- [Manual clipboard compatibility tests](tests/README.md)
+- [Screenshot gallery and capture guide](screenshots/README.md)
 
 ## License
 
-MIT License.
+See [LICENSE](LICENSE).

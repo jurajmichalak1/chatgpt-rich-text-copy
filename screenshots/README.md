@@ -4,6 +4,14 @@ Use genuine screenshots of the same ChatGPT response pasted into Google Docs. Ke
 
 The included `before.png` and `after.png` are illustrative reconstructions, not genuine Google Docs captures. Replace them with actual screenshots using the steps below before presenting them as verified results.
 
+## Preview
+
+| Without the userscript | With the userscript |
+| --- | --- |
+| ![Illustrative before comparison](before.png) | ![Illustrative after comparison](after.png) |
+
+![Illustrative rich text diff](rich-text-diff.png)
+
 ## `before.png`
 
 Disable the userscript in Tampermonkey and reload ChatGPT. Select a response containing colored insertions/deletions, bold, italic, underlining, highlighting and a small table. Copy with Ctrl+C and paste into an empty Google document with Ctrl+V. Capture the result. Do not artificially remove formatting: show the actual result without the script.
